@@ -11,8 +11,10 @@ public class Topping {
     private int calories;
     private double price;
 
-    @Override
-    public String toString() {
-        return name;
+
+    public String printTopping() {
+        return Character.toUpperCase(name.charAt(0)) + name.substring(1) +
+                ", calories=" + calories +
+                ", price=" + price;
     }
 }

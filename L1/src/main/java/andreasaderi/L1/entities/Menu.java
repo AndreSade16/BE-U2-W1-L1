@@ -13,17 +13,16 @@ public class Menu {
     private List<Topping> toppingList;
     private List<Drink> drinkList;
 
-    @Override
-    public String toString() {
-        return "MENU\n\nPizze:\n" +
+    public String printMenu() {
+        return "MENU\n\nPizze:\n\n" +
                 pizzaList.stream()
-                        .map(Pizza::toString)
+                        .map(Pizza::printPizza)
                         .collect(Collectors.joining("\n")) +
-                "\nTopping:\n" +
+                "\n\nTopping:\n\n" +
                 toppingList.stream()
-                        .map(Topping::toString)
+                        .map(Topping::printTopping)
                         .collect(Collectors.joining("\n"))
-                + "\nDrinks:\n" +
+                + "\n\nDrinks:\n\n" +
                 drinkList.stream()
                         .map(Drink::toString)
                         .collect(Collectors.joining("\n"))

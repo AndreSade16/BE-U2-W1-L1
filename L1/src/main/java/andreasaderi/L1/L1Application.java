@@ -15,7 +15,7 @@ public class L1Application {
 
         Menu menu = context.getBean(Menu.class);
 
-        System.out.println(menu);
+        System.out.println(menu.printMenu());
     }
 
 }

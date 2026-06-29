@@ -4,6 +4,7 @@ import lombok.Getter;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Getter
 public class Pizza {
@@ -20,10 +21,10 @@ public class Pizza {
         this.calories = 1104 + this.ingredients.stream().mapToInt(Topping::getCalories).sum();
     }
 
-    @Override
-    public String toString() {
+
+    public String printPizza() {
         return "Pizza " + name +
-                "(" + ingredients +
+                "(" + ingredients.stream().map(Topping::getName).collect(Collectors.joining(", ")) +
                 ") calories:" + calories +
                 ", price:" + price;
     }
